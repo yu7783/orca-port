@@ -39,7 +39,8 @@ type samples struct {
 // keepSample は束の最初の数件をメモリに控える。Options.Samples が0なら何もしない。
 func (g *Gateway) keepSample(bundleID string, req sched.Request, body []byte) {
 	n := min(g.opts.Samples, sampleCount)
-	if n <= 0 || bundleID == "" || len(body) > sampleBytes || g.remote(req.Model) {
+	if n <= 0 || bundleID == "" || len(body) > sampleBytes || g.remote(req.Model) ||
+		!g.policy(req.App, req.BundleKey).AllowExternal { // 比較できないアプリの本文は持たない
 		return
 	}
 	t := g.samples

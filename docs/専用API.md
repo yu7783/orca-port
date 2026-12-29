@@ -16,6 +16,7 @@
 | `X-Orca-Bundle-Label` | 画面に出す名前 | `第3章の要約` |
 | `X-Orca-Bundle-Total` | 全件数 | `120` |
 | `X-Orca-Priority` | `background` `normal` `interactive` | `background` |
+| `X-Orca-Context-Managed` | `1`なら、アプリが文脈の長さを管理している。会話の圧縮も、お試し比較のための本文の控えもしない。`features`に`context-managed`がある版で使える | `1` |
 
 - `urgent`は受け付けず、400を返す。最優先は利用者だけが付けられる
 - `high`は`interactive`、`low`は`background`の別名として受け付ける

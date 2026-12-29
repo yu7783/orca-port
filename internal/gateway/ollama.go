@@ -153,6 +153,11 @@ func (g *Gateway) runOllama(w http.ResponseWriter, r *http.Request, c ollamaCall
 	var a *ask
 	if !c.load && c.path == chatPath {
 		a = newAsk(encode(c.upstream))
+		var err error
+		if a.managed, err = contextManaged(r); err != nil {
+			writeError(w, styleOllama, http.StatusBadRequest, err.Error())
+			return
+		}
 	}
 	chosen, ok := g.choose(w, styleOllama, c.model, &req, a)
 	if !ok {
@@ -216,7 +221,10 @@ func (g *Gateway) runOllama(w http.ResponseWriter, r *http.Request, c ollamaCall
 	var cm core.ModelInfo
 	eligible, wantJSON := false, false
 	if a != nil {
-		extra.sample, wantJSON = body, a.wantJSON
+		wantJSON = a.wantJSON
+		if !a.managed {
+			extra.sample = body
+		}
 		cm, eligible = g.escalation(req, chosen.auto, m, body)
 	}
 

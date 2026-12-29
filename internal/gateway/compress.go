@@ -57,7 +57,7 @@ func (g *Gateway) waitChats(ctx context.Context, app string) error {
 // 収まらない場合は応答まで済ませて ok=false。要約の完成は待たない。
 func (g *Gateway) compress(w http.ResponseWriter, s style, req *sched.Request, m core.ModelInfo, a *ask) (msgs []json.RawMessage, changed, ok bool) {
 	pol := g.policy(req.App, req.BundleKey)
-	if g.rpac == nil || !pol.RPAC || m.CtxSize <= 0 || len(a.raw) == 0 {
+	if g.rpac == nil || !pol.RPAC || a.managed || m.CtxSize <= 0 || len(a.raw) == 0 {
 		return nil, false, true
 	}
 	g.rpac.SetEnabled(req.App, true)

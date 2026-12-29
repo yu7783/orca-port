@@ -81,6 +81,14 @@ func (s *supervisor) configure(v admin.Settings) {
 		s.monitor.SetNames(nil)
 	}
 	s.awake.SetEnabled(v.KeepAwake)
+	if r := s.a.gw.RPAC(); r != nil { // 圧縮を切ったアプリの要約は残さない
+		for _, x := range v.Apps {
+			if !x.RPAC {
+				r.SetEnabled(x.App, false)
+				r.DeleteApp(x.App)
+			}
+		}
+	}
 	s.mu.Lock()
 	s.thermal.Limit, s.thermal.Resume = 0, 0
 	if v.Thermal.Enabled {

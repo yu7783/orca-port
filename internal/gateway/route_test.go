@@ -503,6 +503,19 @@ func TestTrial(t *testing.T) {
 	if !strings.Contains(out, "クラウドの返事") || h.Get("X-Orca-Model") != "cloudm" {
 		t.Fatal(out, h)
 	}
+	// 外部送信を許可していないアプリと、文脈を管理しているアプリの本文は控えない。
+	for _, x := range []struct {
+		allow   bool
+		managed string
+	}{{false, "0"}, {true, "1"}} {
+		no := newRig(t, nil, &splitBackend{}, Options{Samples: 2})
+		no.p.set("a", AppPolicy{AllowExternal: x.allow})
+		no.do("POST", chatPath, chat("local", "a", false), "X-Orca-App", "a", "X-Orca-Context-Managed", x.managed)
+		no.do("POST", "/api/chat", chat("local", "a", false), "X-Orca-App", "a", "X-Orca-Context-Managed", x.managed)
+		if n := len(no.g.samples.sets); n != 0 {
+			t.Fatal("本文を控えた", x, n)
+		}
+	}
 	// 既定では控えない。
 	off := newRig(t, nil, &splitBackend{}, Options{})
 	off.p.set("a", AppPolicy{AllowExternal: true})
@@ -552,6 +565,22 @@ func TestSingleSlotNoDeadlock(t *testing.T) {
 	}
 	if len(be.cloudCalls()) != 0 {
 		t.Fatal("要約が外へ出た")
+	}
+	// アプリが文脈を管理している依頼は、設定がオンでも圧縮しない。
+	if code, body, h := rg.do("POST", chatPath, long, "X-Orca-App", "a", "X-Orca-Context-Managed", "1"); code != 200 || h.Get("X-Orca-Context") != "" {
+		t.Fatal(code, body, h)
+	}
+	ollama := strings.Replace(long, `{`, `{"stream":false,`, 1)
+	if code, body, h := rg.do("POST", "/api/chat", ollama, "X-Orca-App", "a"); code != 200 || h.Get("X-Orca-Context") == "" {
+		t.Fatal(code, body, h)
+	}
+	if code, body, h := rg.do("POST", "/api/chat", ollama, "X-Orca-App", "a", "X-Orca-Context-Managed", "1"); code != 200 || h.Get("X-Orca-Context") != "" {
+		t.Fatal(code, body, h)
+	}
+	for _, path := range []string{chatPath, "/api/chat"} {
+		if code, body, _ := rg.do("POST", path, long, "X-Orca-App", "a", "X-Orca-Context-Managed", "yes"); code != 400 {
+			t.Fatal(path, code, body)
+		}
 	}
 	// 文脈に収まらなければ、分かるエラーにする。
 	code, body, _ = rg.do("POST", chatPath, `{"model":"local","messages":[{"role":"user","content":"`+strings.Repeat("あ", 5000)+`"}]}`, "X-Orca-App", "a")

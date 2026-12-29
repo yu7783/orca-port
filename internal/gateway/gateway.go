@@ -327,6 +327,17 @@ func parseMeta(r *http.Request) (sched.Request, error) {
 	return req, nil
 }
 
+// contextManaged は、アプリが文脈を自分で管理している印を読む。
+func contextManaged(r *http.Request) (bool, error) {
+	switch r.Header.Get("X-Orca-Context-Managed") {
+	case "", "0":
+		return false, nil
+	case "1":
+		return true, nil
+	}
+	return false, errors.New("X-Orca-Context-Managed は 0 か 1 で指定してください")
+}
+
 func parseClass(v string) (*sched.Class, error) {
 	c, ok := map[string]sched.Class{"background": sched.Background, "normal": sched.Normal, "interactive": sched.Interactive,
 		// 以前のアプリが使う別名

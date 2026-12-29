@@ -48,6 +48,11 @@ func (g *Gateway) chatCompletions(w http.ResponseWriter, r *http.Request) {
 	}
 	f.apply(&req)
 	a := newAsk(body)
+	var err error
+	if a.managed, err = contextManaged(r); err != nil {
+		writeError(w, styleOpenAI, http.StatusBadRequest, err.Error())
+		return
+	}
 	c, ok := g.choose(w, styleOpenAI, f.Model, &req, a)
 	if !ok {
 		return
@@ -63,7 +68,10 @@ func (g *Gateway) chatCompletions(w http.ResponseWriter, r *http.Request) {
 	if changed {
 		body = replaceMember(body, "messages", encode(msgs))
 	}
-	extra := jobExtra{reason: c.reason, sample: body, queued: queued}
+	extra := jobExtra{reason: c.reason, queued: queued}
+	if !a.managed {
+		extra.sample = body
+	}
 	out := &stream{w: w, ctype: "text/event-stream; charset=utf-8"}
 	cm, eligible := g.escalation(req, c.auto, c.m, body)
 

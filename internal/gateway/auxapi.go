@@ -18,7 +18,7 @@ func health(w http.ResponseWriter, _ *http.Request) {
 func (g *Gateway) info(w http.ResponseWriter, _ *http.Request) {
 	writeJSON(w, http.StatusOK, map[string]any{
 		"name": "orcaport", "version": g.opts.Version, "apiVersion": apiVersion,
-		"features": []string{"openai", "ollama", "headers", "jobs", "bundles", "embeddings", "aliases", "props", "tokenize", "retry", "idempotency", "route", "context", "escalation"},
+		"features": []string{"openai", "ollama", "headers", "jobs", "bundles", "embeddings", "aliases", "props", "tokenize", "retry", "idempotency", "route", "context", "context-managed", "escalation"},
 	})
 }
 

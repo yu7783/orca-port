@@ -35,6 +35,7 @@ type ask struct {
 	tools    json.RawMessage
 	images   bool
 	wantJSON bool
+	managed  bool // アプリが文脈を管理している。圧縮も、比較用の控えもしない
 }
 
 func newAsk(body []byte) *ask {
@@ -307,7 +308,7 @@ func (g *Gateway) decide(req *sched.Request, a *ask, pol AppPolicy, name string,
 	route := func() cloud.Decision {
 		d := cloud.Route(r, cands)
 		// 圧縮するアプリは、長さが足りなくても圧縮で収まることがある。
-		if !d.OK && pol.RPAC && g.rpac != nil {
+		if !d.OK && pol.RPAC && g.rpac != nil && !a.managed {
 			short := r
 			short.PromptTokens = 0
 			d = cloud.Route(short, cands)
