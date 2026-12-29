@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Orca Port：重い処理の最中でも、チャットがすぐ返る</title>
+<meta name="description" content="ローカルLLMの前に置く順番待ちの受付。いま人が待っている返事を先に通します。">
+<meta property="og:title" content="Orca Port：重い処理の最中でも、チャットがすぐ返る">
+<meta property="og:description" content="ローカルLLMの前に置く順番待ちの受付。いま人が待っている返事を先に通します。">
+<meta property="og:image" content="https://yu7783.github.io/orca-port/images/queue-desktop.png">
+<link rel="icon" href="images/icon.svg">
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+<header>
+<span class="brand"><img src="images/icon.svg" alt="">Orca Port</span>
+<nav><a href="index.html" hreflang="en" lang="en">English</a><a href="https://github.com/yu7783/orca-port">GitHub</a></nav>
+</header>
+<main>
+<section class="hero">
+<h1>重い処理の<wbr>最中でも、<wbr>チャットが<wbr>すぐ返る</h1>
+<p>Orca Port は、PCのローカルLLMの前に置く順番待ちの受付です。複数のアプリの依頼を1か所で受け、いま人が待っている返事を先に通します。優先度の設定は要りません。</p>
+<div class="actions"><a class="button primary" href="https://github.com/yu7783/orca-port/releases">Windows版を入手</a><a class="button" href="https://github.com/yu7783/orca-port">ソースを見る</a></div>
+<p class="muted">無料・MITライセンス。Windows 10 / 11（x64）。</p>
+<figure><picture><source media="(max-width: 599px)" srcset="images/queue-phone.png" width="780" height="1688"><img class="shot" src="images/queue-desktop.png" width="1920" height="1200" alt="Orca Port のキュー画面。実行中の仕事が1つ、待機中の束が3つ並んでいる"></picture><figcaption class="muted">画面は見本のデータです。</figcaption></figure>
+</section>
+<section>
+<h2>どれくらい違うか</h2>
+<p>要約24件を流している最中に短いチャットを送り、最初の1文字が出るまでの時間（中央値）。</p>
+<div class="bars"><div><span>到着順: 50.1秒</span><svg aria-hidden="true" preserveAspectRatio="none" viewBox="0 0 100 1"><rect width="100.0" height="1"/></svg></div><div><span>優先度のみ: 2.7秒</span><svg aria-hidden="true" preserveAspectRatio="none" viewBox="0 0 100 1"><rect width="5.4" height="1"/></svg></div><div class=ours><span>Orca Port: 1.1秒</span><svg aria-hidden="true" preserveAspectRatio="none" viewBox="0 0 100 1"><rect width="2.2" height="1"/></svg></div></div>
+<div class="table" tabindex="0" role="region" aria-label="どれくらい違うか"><table><thead><tr><th scope="col">順番の決め方</th><th scope="col">最初の1文字（最長）</th><th scope="col">返事が終わるまで（中央値）</th><th scope="col">要約24件の完了</th></tr></thead><tbody><tr><th scope="row">到着順</th><td>70.7秒</td><td>51.9秒</td><td>78秒</td></tr><tr><th scope="row">優先度のみ</th><td>5.6秒</td><td>6.0秒</td><td>84秒</td></tr><tr class=ours><th scope="row">Orca Port</th><td>1.9秒</td><td>2.7秒</td><td>89秒</td></tr></tbody></table></div>
+<p>そのぶん一括処理は遅くなります。この場面では15%、2つのアプリの一括処理が重なる場面では19%延びました。一括処理とチャットが重ならなければ、差は出ません。</p>
+<p class="muted">GTX 1660 SUPER 6GB のPC 1台、Gemma 系の4B級モデル、各3回・チャット15回の結果です。 <a href="https://github.com/yu7783/orca-port/blob/main/docs/計測結果.md">条件と全データ</a></p>
+</section>
+<section>
+<h2>できること</h2>
+<div class="features"><article><h3>いつものアプリのまま</h3><p>OpenAI形式とOllama形式に対応。多くのアプリは接続先を変えるだけです。</p></article><article><h3>何百件でも1行に</h3><p>要約120件が1つの束になり、まとめて後回し・保留・取り消しができます。</p></article><article><h3>止める場面を知っている</h3><p>指定したゲームの実行中、GPUが熱いとき、時間外は、裏方の仕事を待たせます。</p></article><article><h3>クラウドは許可制</h3><p>アプリごとに許可し、専用の鍵と月の上限で守ります。混雑や失敗を理由に、勝手に送ることはありません。</p></article><article><h3>スマホから操作</h3><p>Tailscale経由で順番の変更や一時停止ができます。今のところ、模擬の接続でだけ確認しています。</p></article><article><h3>本文を記録しない</h3><p>ログに残すのは時刻・アプリ名・モデル名・件数だけ。依頼や返事の本文は残しません。</p></article></div>
+</section>
+<section>
+<h2>始め方</h2>
+<ol class="notes"><li>Releases からインストーラーか zip を入手します。</li><li>通知領域のアイコンから Orca Port を開きます。</li><li>画面の案内に沿って、llama-server と手元の GGUF モデルを登録します。</li><li>アプリの接続先を <code>http://127.0.0.1:18100/v1</code>（OpenAI形式）か <code>http://127.0.0.1:18100</code>（Ollama形式）に変えます。</li></ol>
+</section>
+<section>
+<h2>使う前に</h2>
+<ul class="notes"><li>0.1 は最初の版です。設定やAPIは変わることがあります。</li><li>確認したのは、NVIDIAのGPUを積んだ Windows 11 のPC 1台です。AMDとIntelのGPUは未確認です。</li><li>クラウドの各社とスマホの通知は、模擬サーバーでだけ確認しています。</li><li>電子署名をしていないため、SmartScreen の警告が出ます。<code>SHA256SUMS</code> と照合してください。</li></ul>
+</section>
+</main>
+<footer>MIT License</footer>
+</body>
+</html>

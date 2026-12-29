@@ -1,0 +1,46 @@
+name: release
+
+# v1.2.3 の形のタグで、下書きのリリースを作る。公開と署名は手で行う(installer/README.md)。
+on:
+  push:
+    tags: ["v*.*.*"]
+
+permissions:
+  contents: read
+
+jobs:
+  draft:
+    # Inno Setup 6 が入っている実行環境
+    runs-on: windows-2022
+    timeout-minutes: 30
+    permissions:
+      contents: write # 下書きのリリースを作るため
+    steps:
+      - run: git config --global core.autocrlf false
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
+        with:
+          go-version-file: go.mod
+          cache: false
+      - run: go test ./...
+      - name: build
+        shell: pwsh
+        env:
+          TAG: ${{ github.ref_name }}
+          ORCAPORT_UPDATE_PUBKEY: ${{ vars.ORCAPORT_UPDATE_PUBKEY }}
+        run: |
+          $version = $env:TAG -replace '^v', ''
+          ./scripts/build.ps1 -Version $version
+          if (-not (Test-Path "dist/OrcaPort-Setup-$version-win-x64.exe")) { throw 'インストーラーができていません' }
+      - name: draft release
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ github.ref_name }}
+          REPO: ${{ github.repository }}
+        run: |
+          $files = Get-ChildItem dist -File | ForEach-Object FullName
+          gh release create $env:TAG @files --repo $env:REPO --draft --verify-tag --title "Orca Port $env:TAG" --generate-notes
+          if ($LASTEXITCODE -ne 0) { throw 'リリースを作れません' }

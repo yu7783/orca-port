@@ -1,0 +1,72 @@
+/* 唯一のトークン定義。値の追加・変更は DESIGN.md と同時に行う。 */
+:root {
+  /* spacing: 4px グリッド（2px はアイコンの微調整のみ） */
+  --space-0: 0;
+  --space-2xs: 2px;
+  --space-xs: 4px;
+  --space-sm: 8px;
+  --space-md: 12px;
+  --space-lg: 16px;
+  --space-xl: 24px;
+  --space-2xl: 32px;
+  --space-3xl: 40px;
+  --space-4xl: 48px;
+  --space-5xl: 64px;
+
+  /* type */
+  --font-size-xs: 0.75rem;   /* 12 */
+  --font-size-sm: 0.875rem;  /* 14 */
+  --font-size-md: 1rem;      /* 16 */
+  --font-size-lg: 1.25rem;   /* 20 */
+  --font-size-xl: 1.5rem;    /* 24 */
+  --font-size-2xl: 2rem;     /* 32 */
+  --font-size-3xl: 2.5rem;   /* 40 */
+  --line-xs: 1rem;
+  --line-sm: 1.25rem;
+  --line-md: 1.5rem;
+  --line-lg: 1.75rem;
+  --line-xl: 2rem;
+  --line-2xl: 2.5rem;
+  --line-3xl: 3rem;
+  --weight-regular: 400;
+  --weight-medium: 500;
+  --weight-bold: 600;
+
+  /* shape */
+  --radius-none: 0;
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-full: 9999px;
+
+  /* component size */
+  --control-sm: 32px;  /* ポインタ操作の高密度 UI のみ */
+  --control-md: 40px;
+  --control-touch: 48px;
+  --icon-sm: 16px;
+  --icon-md: 20px;
+  --icon-lg: 24px;
+
+  /* layout */
+  --grid-columns: 4;
+  --grid-gutter: var(--space-lg);
+  --grid-margin: var(--space-lg);
+  --content-max: 80rem;
+  --text-max: 40rem;
+  --pane-width: 24rem; /* 840px以上の固定側の列（規約の360-412の範囲） */
+  --rail-width: 5rem;  /* 600px以上の左のナビの幅 */
+  --nav-height: calc(var(--control-touch) + var(--space-lg) + 1px); /* 600px未満の下のナビ */
+  --qr-size: 16rem;    /* 登録用QR */
+}
+
+@media (min-width: 600px) {
+  :root { --grid-columns: 8; --grid-margin: var(--space-xl); }
+}
+@media (min-width: 840px) {
+  :root { --grid-columns: 12; --grid-gutter: var(--space-xl); }
+}
+
+/* タッチ端末、または狭い画面では操作部品を大きくする */
+@media (pointer: coarse), (max-width: 599px) {
+  :root { --control-sm: 48px; --control-md: 48px; }
+}

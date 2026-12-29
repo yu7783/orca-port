@@ -1,0 +1,19 @@
+﻿Please read before installing Orca Port
+
+SmartScreen warning
+This software is not code-signed. Windows may show "Windows protected your PC" when you
+open the installer or the program. Make sure you downloaded it from the official GitHub
+Releases page and that its hash matches SHA256SUMS, then choose "More info" and
+"Run anyway".
+
+llama-server
+llama-server is not included. Use the tray icon menu (the entry for installing or updating
+llama-server) to download it from the official ggml-org/llama.cpp releases. File names,
+source and size are shown for your confirmation before anything is downloaded.
+
+Models
+No models (GGUF) are included. Run "orcaport init" once to create the configuration.
+
+Locations
+Program: %LOCALAPPDATA%\Programs\Orca Port
+Settings and records: %LOCALAPPDATA%\OrcaPort (kept on uninstall unless you choose otherwise)

@@ -1,0 +1,9 @@
+.tools/
+bin/
+/data/
+*.exe
+*.log
+dist/
+__pycache__/
+
+/marketing/

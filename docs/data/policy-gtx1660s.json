@@ -1,0 +1,552 @@
+[
+ {
+  "policy": "fifo",
+  "scenario": "batch-chat",
+  "seed": 1,
+  "otherGPU": 9,
+  "first": [
+   69.25,
+   55.74,
+   46.92,
+   38.29,
+   28.12
+  ],
+  "done": [
+   71.1,
+   57.55,
+   48.72,
+   40.05,
+   29.38
+  ],
+  "batchEnd": 75.75,
+  "errors": []
+ },
+ {
+  "policy": "priority",
+  "scenario": "batch-chat",
+  "seed": 1,
+  "otherGPU": 6,
+  "first": [
+   1.69,
+   2.66,
+   1.99,
+   1.46,
+   3.63
+  ],
+  "done": [
+   3.25,
+   6.0,
+   3.58,
+   4.97,
+   7.19
+  ],
+  "batchEnd": 83.21,
+  "errors": []
+ },
+ {
+  "policy": "orca",
+  "scenario": "batch-chat",
+  "seed": 1,
+  "otherGPU": 9,
+  "first": [
+   1.93,
+   1.7,
+   1.13,
+   0.82,
+   1.32
+  ],
+  "done": [
+   3.18,
+   2.98,
+   2.72,
+   2.27,
+   2.74
+  ],
+  "batchEnd": 89.5,
+  "errors": []
+ },
+ {
+  "policy": "fifo",
+  "scenario": "multi-batch",
+  "seed": 1,
+  "otherGPU": 18,
+  "first": [
+   82.77,
+   71.37,
+   62.0,
+   54.02,
+   44.06
+  ],
+  "done": [
+   84.83,
+   73.21,
+   64.62,
+   56.54,
+   45.41
+  ],
+  "batchEnd": 92.71,
+  "errors": []
+ },
+ {
+  "policy": "priority",
+  "scenario": "multi-batch",
+  "seed": 1,
+  "otherGPU": 39,
+  "first": [
+   2.2,
+   2.58,
+   1.8,
+   1.06,
+   7.2
+  ],
+  "done": [
+   7.56,
+   7.45,
+   5.72,
+   6.3,
+   13.66
+  ],
+  "batchEnd": 163.2,
+  "errors": []
+ },
+ {
+  "policy": "orca",
+  "scenario": "multi-batch",
+  "seed": 1,
+  "otherGPU": 54,
+  "first": [
+   2.66,
+   0.43,
+   1.88,
+   0.81,
+   1.3
+  ],
+  "done": [
+   4.06,
+   2.2,
+   7.17,
+   2.27,
+   6.67
+  ],
+  "batchEnd": 288.67,
+  "errors": []
+ },
+ {
+  "policy": "priority",
+  "scenario": "batch-chat",
+  "seed": 2,
+  "otherGPU": 55,
+  "first": [
+   8.32,
+   172.11,
+   168.85,
+   158.14,
+   146.26
+  ],
+  "done": [
+   24.23,
+   176.13,
+   170.97,
+   160.21,
+   149.68
+  ],
+  "batchEnd": 195.46,
+  "errors": []
+ },
+ {
+  "policy": "orca",
+  "scenario": "batch-chat",
+  "seed": 2,
+  "otherGPU": 39,
+  "first": [
+   3.98,
+   0.35,
+   0.34,
+   4.87,
+   0.72
+  ],
+  "done": [
+   5.25,
+   3.27,
+   1.92,
+   8.82,
+   2.11
+  ],
+  "batchEnd": 172.43,
+  "errors": []
+ },
+ {
+  "policy": "fifo",
+  "scenario": "batch-chat",
+  "seed": 2,
+  "otherGPU": 5,
+  "first": [
+   70.67,
+   60.06,
+   54.62,
+   43.98,
+   31.88
+  ],
+  "done": [
+   72.57,
+   62.03,
+   56.63,
+   45.84,
+   33.42
+  ],
+  "batchEnd": 80.47,
+  "errors": []
+ },
+ {
+  "policy": "priority",
+  "scenario": "multi-batch",
+  "seed": 2,
+  "otherGPU": 24,
+  "first": [
+   3.15,
+   2.51,
+   3.27,
+   2.82,
+   1.08
+  ],
+  "done": [
+   6.6,
+   6.04,
+   6.8,
+   7.25,
+   2.86
+  ],
+  "batchEnd": 97.73,
+  "errors": []
+ },
+ {
+  "policy": "orca",
+  "scenario": "multi-batch",
+  "seed": 2,
+  "otherGPU": 30,
+  "first": [
+   3.09,
+   1.89,
+   1.33,
+   0.36,
+   0.56
+  ],
+  "done": [
+   4.43,
+   3.24,
+   2.87,
+   2.01,
+   1.89
+  ],
+  "batchEnd": 133.3,
+  "errors": []
+ },
+ {
+  "policy": "fifo",
+  "scenario": "multi-batch",
+  "seed": 2,
+  "otherGPU": 8,
+  "first": [
+   63.81,
+   55.08,
+   49.23,
+   39.17,
+   26.73
+  ],
+  "done": [
+   65.6,
+   57.28,
+   51.41,
+   41.33,
+   28.32
+  ],
+  "batchEnd": 77.02,
+  "errors": []
+ },
+ {
+  "policy": "orca",
+  "scenario": "batch-chat",
+  "seed": 3,
+  "otherGPU": 7,
+  "first": [
+   1.61,
+   0.36,
+   1.11,
+   0.36,
+   1.3
+  ],
+  "done": [
+   2.91,
+   1.88,
+   2.67,
+   1.91,
+   2.89
+  ],
+  "batchEnd": 88.2,
+  "errors": []
+ },
+ {
+  "policy": "fifo",
+  "scenario": "batch-chat",
+  "seed": 3,
+  "otherGPU": 9,
+  "first": [
+   70.34,
+   58.47,
+   50.06,
+   38.46,
+   29.36
+  ],
+  "done": [
+   72.24,
+   60.32,
+   51.94,
+   40.42,
+   30.72
+  ],
+  "batchEnd": 77.26,
+  "errors": []
+ },
+ {
+  "policy": "priority",
+  "scenario": "batch-chat",
+  "seed": 3,
+  "otherGPU": 5,
+  "first": [
+   1.58,
+   0.59,
+   5.19,
+   3.36,
+   2.68
+  ],
+  "done": [
+   3.22,
+   2.19,
+   8.56,
+   6.89,
+   4.25
+  ],
+  "batchEnd": 83.69,
+  "errors": []
+ },
+ {
+  "policy": "orca",
+  "scenario": "multi-batch",
+  "seed": 3,
+  "otherGPU": 10,
+  "first": [
+   1.77,
+   0.36,
+   0.42,
+   3.52,
+   3.19
+  ],
+  "done": [
+   3.29,
+   1.92,
+   1.99,
+   5.02,
+   4.68
+  ],
+  "batchEnd": 89.75,
+  "errors": []
+ },
+ {
+  "policy": "fifo",
+  "scenario": "multi-batch",
+  "seed": 3,
+  "otherGPU": 12,
+  "first": [
+   66.9,
+   56.96,
+   48.16,
+   37.26,
+   27.65
+  ],
+  "done": [
+   68.72,
+   59.07,
+   50.24,
+   39.33,
+   29.2
+  ],
+  "batchEnd": 77.23,
+  "errors": []
+ },
+ {
+  "policy": "priority",
+  "scenario": "multi-batch",
+  "seed": 3,
+  "otherGPU": 11,
+  "first": [
+   1.55,
+   0.52,
+   4.96,
+   3.15,
+   1.24
+  ],
+  "done": [
+   3.11,
+   2.09,
+   8.34,
+   5.71,
+   2.77
+  ],
+  "batchEnd": 79.06,
+  "errors": []
+ },
+ {
+  "policy": "fifo",
+  "scenario": "multi-batch",
+  "seed": 1,
+  "otherGPU": 14,
+  "first": [
+   65.24,
+   53.36,
+   44.21,
+   36.26,
+   25.82
+  ],
+  "done": [
+   66.8,
+   55.46,
+   46.31,
+   38.39,
+   27.42
+  ],
+  "batchEnd": 74.84,
+  "errors": []
+ },
+ {
+  "policy": "priority",
+  "scenario": "multi-batch",
+  "seed": 1,
+  "otherGPU": 10,
+  "first": [
+   8.11,
+   2.51,
+   1.84,
+   1.17,
+   1.81
+  ],
+  "done": [
+   9.68,
+   5.84,
+   3.41,
+   4.56,
+   3.34
+  ],
+  "batchEnd": 79.31,
+  "errors": []
+ },
+ {
+  "policy": "orca",
+  "scenario": "multi-batch",
+  "seed": 1,
+  "otherGPU": 10,
+  "first": [
+   1.45,
+   0.36,
+   0.64,
+   1.76,
+   0.77
+  ],
+  "done": [
+   2.73,
+   1.86,
+   2.17,
+   3.21,
+   2.19
+  ],
+  "batchEnd": 91.04,
+  "errors": []
+ },
+ {
+  "policy": "priority",
+  "scenario": "batch-chat",
+  "seed": 2,
+  "otherGPU": 14,
+  "first": [
+   3.24,
+   2.37,
+   3.01,
+   3.39,
+   5.61
+  ],
+  "done": [
+   6.62,
+   5.82,
+   6.76,
+   6.21,
+   8.98
+  ],
+  "batchEnd": 85.59,
+  "errors": []
+ },
+ {
+  "policy": "orca",
+  "scenario": "batch-chat",
+  "seed": 2,
+  "otherGPU": 8,
+  "first": [
+   0.92,
+   0.67,
+   0.31,
+   1.14,
+   0.64
+  ],
+  "done": [
+   2.62,
+   1.94,
+   1.61,
+   2.74,
+   2.08
+  ],
+  "batchEnd": 90.41,
+  "errors": []
+ },
+ {
+  "policy": "priority",
+  "scenario": "multi-batch",
+  "seed": 2,
+  "otherGPU": 11,
+  "first": [
+   3.37,
+   2.56,
+   2.91,
+   1.82,
+   1.55
+  ],
+  "done": [
+   6.77,
+   5.91,
+   6.24,
+   4.39,
+   3.09
+  ],
+  "batchEnd": 79.77,
+  "errors": []
+ },
+ {
+  "policy": "orca",
+  "scenario": "multi-batch",
+  "seed": 2,
+  "otherGPU": 8,
+  "first": [
+   2.32,
+   0.36,
+   1.24,
+   1.06,
+   2.97
+  ],
+  "done": [
+   3.85,
+   2.2,
+   2.59,
+   2.5,
+   4.24
+  ],
+  "batchEnd": 91.75,
+  "errors": []
+ }
+]

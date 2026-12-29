@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Orca Port: keep chat fast while your local LLM is busy</title>
+<meta name="description" content="A queue in front of your local LLM. It lets the reply you are waiting for go first.">
+<meta property="og:title" content="Orca Port: keep chat fast while your local LLM is busy">
+<meta property="og:description" content="A queue in front of your local LLM. It lets the reply you are waiting for go first.">
+<meta property="og:image" content="https://yu7783.github.io/orca-port/images/queue-desktop-en.png">
+<link rel="icon" href="images/icon.svg">
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+<header>
+<span class="brand"><img src="images/icon.svg" alt="">Orca Port</span>
+<nav><a href="ja.html" hreflang="ja" lang="ja">日本語</a><a href="https://github.com/yu7783/orca-port">GitHub</a></nav>
+</header>
+<main>
+<section class="hero">
+<h1>Chat stays fast while heavy jobs run on your local LLM</h1>
+<p>Orca Port is a queue that sits in front of the local LLM on your PC. It takes requests from all your apps in one place and lets the reply you are waiting for go first. You don’t have to set priorities.</p>
+<div class="actions"><a class="button primary" href="https://github.com/yu7783/orca-port/releases">Download for Windows</a><a class="button" href="https://github.com/yu7783/orca-port">View source</a></div>
+<p class="muted">Free, MIT license. Windows 10 and 11, x64.</p>
+<figure><picture><source media="(max-width: 599px)" srcset="images/queue-phone-en.png" width="780" height="1688"><img class="shot" src="images/queue-desktop-en.png" width="1920" height="1200" alt="The Orca Port queue screen, with one running job and three waiting batches"></picture><figcaption class="muted">Shown with sample data.</figcaption></figure>
+</section>
+<section>
+<h2>How much difference it makes</h2>
+<p>Median wait for the first character of a short chat message, sent while 24 summaries were running.</p>
+<div class="bars"><div><span>First come, first served: 50.1 s</span><svg aria-hidden="true" preserveAspectRatio="none" viewBox="0 0 100 1"><rect width="100.0" height="1"/></svg></div><div><span>Priority only: 2.7 s</span><svg aria-hidden="true" preserveAspectRatio="none" viewBox="0 0 100 1"><rect width="5.4" height="1"/></svg></div><div class=ours><span>Orca Port: 1.1 s</span><svg aria-hidden="true" preserveAspectRatio="none" viewBox="0 0 100 1"><rect width="2.2" height="1"/></svg></div></div>
+<div class="table" tabindex="0" role="region" aria-label="How much difference it makes"><table><thead><tr><th scope="col">What runs next</th><th scope="col">First character (longest)</th><th scope="col">Full reply (median)</th><th scope="col">All 24 summaries done</th></tr></thead><tbody><tr><th scope="row">First come, first served</th><td>70.7 s</td><td>51.9 s</td><td>78 s</td></tr><tr><th scope="row">Priority only</th><td>5.6 s</td><td>6.0 s</td><td>84 s</td></tr><tr class=ours><th scope="row">Orca Port</th><td>1.9 s</td><td>2.7 s</td><td>89 s</td></tr></tbody></table></div>
+<p>The batch pays for this: it took 15% longer here, and 19% longer when two apps ran batches at once. If chat and batch work never overlap, there is no difference.</p>
+<p class="muted">One PC with a GTX 1660 SUPER 6GB and a 4B-class Gemma model, 3 runs each, 15 chat messages. <a href="https://github.com/yu7783/orca-port/blob/main/docs/計測結果.md">Conditions and full data (Japanese)</a></p>
+</section>
+<section>
+<h2>What it does</h2>
+<div class="features"><article><h3>Works with your apps</h3><p>It speaks the OpenAI and Ollama formats. For many apps, you only change the address.</p></article><article><h3>Batches, not hundreds of rows</h3><p>120 summaries show up as one row. Move, hold or cancel them together.</p></article><article><h3>Stops at the right time</h3><p>Background work waits while a chosen game runs, when the GPU is hot, or outside set hours.</p></article><article><h3>Cloud only with permission</h3><p>You allow each app, with its own key and a monthly limit. Busy or failed jobs are never sent to the cloud on their own.</p></article><article><h3>Control from your phone</h3><p>Reorder and pause over Tailscale. This has only been tested with a simulated connection so far.</p></article><article><h3>Private logs</h3><p>Logs keep times, app names, models and counts, not your prompts or replies.</p></article></div>
+</section>
+<section>
+<h2>Getting started</h2>
+<ol class="notes"><li>Download the installer or zip from Releases.</li><li>Open Orca Port from the tray icon.</li><li>Follow the setup steps to add llama-server and your GGUF model.</li><li>Point your app to <code>http://127.0.0.1:18100/v1</code> (OpenAI format) or <code>http://127.0.0.1:18100</code> (Ollama format).</li></ol>
+</section>
+<section>
+<h2>Before you try it</h2>
+<ul class="notes"><li>This is version 0.1. Settings and APIs may change.</li><li>It has been tested on one Windows 11 PC with an NVIDIA GPU. AMD and Intel GPUs have not been tested.</li><li>Cloud services and phone notifications have only been tested against simulated servers.</li><li>The files are not code-signed, so Windows shows a SmartScreen warning. Check them against <code>SHA256SUMS</code>.</li></ul>
+</section>
+</main>
+<footer>MIT License</footer>
+</body>
+</html>

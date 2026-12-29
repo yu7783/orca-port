@@ -1,0 +1,57 @@
+/* 紹介ページ。寸法は tokens.css だけを使う */
+:root {
+  color-scheme: light dark;
+  --color-bg: #ffffff; --color-surface: #f3f5f8; --color-text: #14181f; --color-muted: #4e5866;
+  --color-border: #c9d0da; --color-accent: #0b5cad; --color-on-accent: #ffffff; --color-bar: #8792a2;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --color-bg: #0f141b; --color-surface: #1a212b; --color-text: #eef2f7; --color-muted: #aab4c1;
+    --color-border: #37414e; --color-accent: #7cb8f5; --color-on-accent: #0f141b; --color-bar: #76818f;
+  }
+}
+* { box-sizing: border-box; margin: 0; }
+body { background: var(--color-bg); color: var(--color-text); font: var(--weight-regular) var(--font-size-md)/var(--line-md) system-ui, "Segoe UI", "Yu Gothic UI", "Hiragino Sans", sans-serif; }
+header, main, footer { max-width: var(--content-max); margin-inline: auto; padding-inline: var(--grid-margin); }
+header { display: flex; align-items: center; justify-content: space-between; gap: var(--space-lg); padding-block: var(--space-lg); }
+.brand { display: flex; align-items: center; gap: var(--space-sm); font-weight: var(--weight-bold); font-size: var(--font-size-lg); line-height: var(--line-lg); }
+.brand img { width: var(--icon-lg); height: var(--icon-lg); }
+nav { display: flex; gap: var(--space-sm); }
+a { color: var(--color-accent); }
+nav a, .button { display: inline-flex; align-items: center; min-height: var(--control-touch); padding-inline: var(--space-lg); border-radius: var(--radius-md); text-decoration: none; font-weight: var(--weight-medium); }
+nav a:hover { text-decoration: underline; }
+.button { border: 1px solid var(--color-accent); }
+.button.primary { background: var(--color-accent); color: var(--color-on-accent); }
+.button:hover { text-decoration: underline; }
+a:focus-visible, .table:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 2px; }
+main { display: grid; gap: var(--space-5xl); padding-block: var(--space-3xl) var(--space-5xl); }
+section { display: grid; gap: var(--space-xl); min-width: 0; }
+h1 { font-size: var(--font-size-2xl); line-height: var(--line-2xl); font-weight: var(--weight-bold); max-width: var(--text-max); text-wrap: balance; }
+h1:lang(ja) { word-break: keep-all; }
+h2 { font-size: var(--font-size-xl); line-height: var(--line-xl); font-weight: var(--weight-bold); }
+h3 { font-size: var(--font-size-md); line-height: var(--line-md); font-weight: var(--weight-bold); }
+p, .notes { max-width: var(--text-max); }
+.muted { color: var(--color-muted); }
+.hero { gap: var(--space-lg); }
+.actions { display: flex; flex-wrap: wrap; gap: var(--space-md); padding-top: var(--space-sm); }
+.shot { display: block; width: 100%; height: auto; border: 1px solid var(--color-border); border-radius: var(--radius-lg); }
+figure { display: grid; gap: var(--space-sm); padding-top: var(--space-lg); }
+.table { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; }
+th, td { padding: var(--space-md); border-bottom: 1px solid var(--color-border); text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+th:first-child { text-align: left; white-space: normal; }
+thead th { color: var(--color-muted); font-weight: var(--weight-medium); white-space: normal; vertical-align: bottom; }
+.ours { font-weight: var(--weight-bold); }
+.bars { display: grid; gap: var(--space-md); }
+.bars div { display: grid; gap: var(--space-xs); }
+.bars svg { display: block; width: 100%; height: var(--space-lg); }
+.bars rect { fill: var(--color-bar); }
+.bars .ours rect { fill: var(--color-accent); }
+.features { display: grid; gap: var(--space-lg); grid-template-columns: 1fr; }
+.features article { display: grid; align-content: start; gap: var(--space-sm); padding: var(--space-xl); background: var(--color-surface); border-radius: var(--radius-md); }
+.notes { display: grid; gap: var(--space-sm); padding-left: var(--space-xl); }
+code { font-family: ui-monospace, Consolas, monospace; overflow-wrap: anywhere; }
+footer { padding-block: 0 var(--space-3xl); color: var(--color-muted); }
+@media (min-width: 600px) { .features { grid-template-columns: 1fr 1fr; } }
+@media (min-width: 840px) { h1 { font-size: var(--font-size-3xl); line-height: var(--line-3xl); } .features { grid-template-columns: 1fr 1fr 1fr; } }
+@media (max-width: 599px) { th, td { padding: var(--space-sm) var(--space-xs); } table { font-size: var(--font-size-sm); line-height: var(--line-sm); } .shot { max-width: 20rem; margin-inline: auto; } }
