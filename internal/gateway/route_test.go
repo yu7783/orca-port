@@ -103,6 +103,10 @@ func (b *splitBackend) Do(ctx context.Context, model, path string, h http.Header
 	}
 	if summary {
 		text = mark.FindString(string(body)) + " の要約"
+		// 思考を切るのは手元のモデルだけ。クラウドは知らない項目を断ることがある。
+		if strings.Contains(string(body), `"enable_thinking":false`) == cloudSide {
+			text = ""
+		}
 	}
 	var f struct {
 		Stream bool `json:"stream"`

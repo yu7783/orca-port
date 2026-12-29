@@ -147,7 +147,11 @@ func (s summarizer) Summarize(ctx context.Context, r rpac.SummaryRequest) (strin
 	if !ok {
 		return "", errors.New("要約に使えるローカルのモデルがありません")
 	}
-	body := encode(map[string]any{"model": m.Spec.Name, "messages": r.Messages, "max_tokens": r.MaxTokens, "stream": false})
+	up := map[string]any{"model": m.Spec.Name, "messages": r.Messages, "max_tokens": r.MaxTokens, "stream": false}
+	if !m.Spec.Remote { // 思考だけで上限に達すると、要約が空になる
+		up["chat_template_kwargs"] = map[string]any{"enable_thinking": false}
+	}
+	body := encode(up)
 	class := sched.Background
 	// アプリの動きの推定に混ざらないよう、順番待ちでは別の名前にする。費用と許可は元のアプリで扱う。
 	req := sched.Request{App: r.App + " (要約)", Model: m.Spec.Name, Class: &class, BundleKey: "rpac:" + r.Conversation,
