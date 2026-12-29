@@ -91,7 +91,7 @@ You can also submit a job, get a ticket and collect the result later. Those jobs
 | OpenAI and Ollama formats (chat, streaming, tool calls, JSON output) | Tested on real hardware |
 | Cloud providers, batch discounts, phones (Tailscale, notifications) | Automated tests against mock servers only. Not tried with the real services |
 | AMD / Intel GPUs | Not tested |
-| macOS / Linux | Covered by automated tests. No downloads, and not tried in real use |
+| macOS / Linux | No downloads. Only the core is covered by automated tests. Cloud, phone access and game detection do not work, and it has not been tried in real use |
 
 ## Building
 

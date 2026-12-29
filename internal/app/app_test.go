@@ -10,6 +10,7 @@ import (
 	"net/http/httptest"
 	"os"
 	"path/filepath"
+	"runtime"
 	"slices"
 	"strings"
 	"testing"
@@ -123,6 +124,9 @@ func (h hotSampler) Subscribe() (<-chan hostmon.Stats, func()) { return h.ch, fu
 
 // クラウド、費用、上限、お試し比較、温度の停止を、本体を通して確かめる。
 func TestCloudAndGate(t *testing.T) {
+	if runtime.GOOS != "windows" {
+		t.Skip("鍵の安全な保存先(DPAPI)が Windows にしか無い")
+	}
 	fake := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		w.Header().Set("Content-Type", "application/json")
 		io.WriteString(w, `{"id":"x","object":"chat.completion","choices":[{"index":0,"message":{"role":"assistant","content":"cloud"},"finish_reason":"stop"}],"usage":{"prompt_tokens":1000,"completion_tokens":1000}}`)

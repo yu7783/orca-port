@@ -10,6 +10,7 @@ import (
 	"os"
 	"os/exec"
 	"path/filepath"
+	"runtime"
 	"strconv"
 	"strings"
 	"testing"
@@ -246,6 +247,9 @@ func TestEndToEnd(t *testing.T) {
 	}
 	if code, body := p.call("PATCH", p.base+"/admin/api/settings", `{"version":99,"keepAwake":true}`, nil); code != 409 {
 		t.Fatal(code, body)
+	}
+	if runtime.GOOS != "windows" {
+		t.Skip("ここから先(ゲームの検出、鍵の保管、強制終了後の後始末)は Windows だけの機能")
 	}
 	// ゲームモード: 自分自身の実行ファイル名を登録すると、ローカルが止まる
 	self := filepath.Base(os.Args[0])

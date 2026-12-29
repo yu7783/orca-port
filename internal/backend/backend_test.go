@@ -10,6 +10,7 @@ import (
 	"net/http"
 	"os"
 	"path/filepath"
+	"runtime"
 	"slices"
 	"strconv"
 	"strings"
@@ -351,6 +352,9 @@ func TestStartTimeoutAndUnloadWhileLoading(t *testing.T) {
 
 // 空きを確かめた後で他人がポートを取っても、他人の /health を信じず別のポートを使う。
 func TestPortConflict(t *testing.T) {
+	if runtime.GOOS != "windows" {
+		t.Skip("ポートの持ち主を確かめられるのは Windows だけ")
+	}
 	cfg := testConfig(t)
 	cfg.PortMin, cfg.PortMax = 43100, 43101
 	b := open(t, cfg)
