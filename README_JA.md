@@ -90,6 +90,8 @@ X-Orca-Priority: background
 | Windows 11 + NVIDIA GTX 1660 SUPER 6GB + Gemma 系モデル | 実機で確認 |
 | OpenAI形式・Ollama形式（会話、逐次表示、ツール呼び出し、JSON出力） | 実機で確認 |
 | クラウドの各社、一括割引、スマホ（Tailscale、通知） | 模擬サーバーでの自動テストだけ。実際のサービスでは未確認 |
+| 配布物 | zip版の起動は確認。インストーラーの実行は未確認 |
+| 長い会話の圧縮（RPAC、初期設定はオフ） | 実験機能。[計測結果](docs/計測結果.md) |
 | AMD / Intel のGPU | 未確認 |
 | macOS / Linux | 配布物なし。中核の自動テストだけ。クラウド、スマホ接続、ゲームの検出は使えず、実際の利用は未確認 |
 

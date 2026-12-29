@@ -90,6 +90,8 @@ You can also submit a job, get a ticket and collect the result later. Those jobs
 | Windows 11 + NVIDIA GTX 1660 SUPER 6GB + a Gemma model | Tested on real hardware |
 | OpenAI and Ollama formats (chat, streaming, tool calls, JSON output) | Tested on real hardware |
 | Cloud providers, batch discounts, phones (Tailscale, notifications) | Automated tests against mock servers only. Not tried with the real services |
+| Downloads | The zip version starts and runs. The installer has not been run yet |
+| Compressing long chats (RPAC, off by default) | Experimental. [Results](docs/計測結果.md) (Japanese) |
 | AMD / Intel GPUs | Not tested |
 | macOS / Linux | No downloads. Only the core is covered by automated tests. Cloud, phone access and game detection do not work, and it has not been tried in real use |
 
